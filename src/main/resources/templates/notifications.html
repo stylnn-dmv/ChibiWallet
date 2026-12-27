@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications | ChibiWallet</title>
+    <link rel="stylesheet" th:href="@{/css/notifications.css}">
+</head>
+<body>
+
+<div class="notifications-page">
+
+    <div class="dashboard-grid">
+
+        <section class="dashboard-card settings-card">
+
+            <div class="card-content">
+
+                <h2>Notification Dashboard</h2>
+                <p class="section-subtitle">Manage your notification preferences.</p>
+
+                <div class="preferences">
+                    <p class="preference-heading">Current preferences:</p>
+
+                    <div class="preference-row">
+                        <span>Notification type:</span>
+                        <strong th:text="${notificationSettings.notificationType}">Email</strong>
+                    </div>
+
+                    <div class="preference-row">
+                        <span>Source:</span>
+                        <strong th:text="${notificationSettings.source}">user@email.com</strong>
+                    </div>
+
+                    <div class="preference-row">
+                        <span>Successful notifications:</span>
+                        <strong th:text="${notificationSettings.successfulCount}">16</strong>
+                    </div>
+
+                    <div class="preference-row">
+                        <span>Failed notifications:</span>
+                        <strong th:text="${notificationSettings.failedCount}">2</strong>
+                    </div>
+
+                    <div class="notification-state">
+                        <span>Notification state:</span>
+
+                        <span th:if="${notificationSettings.enabled}"
+                              class="state-badge state-enabled">
+                            ENABLED
+                        </span>
+
+                        <span th:unless="${notificationSettings.enabled}"
+                              class="state-badge state-disabled">
+                            DISABLED
+                        </span>
+                    </div>
+                </div>
+
+                <div class="action-section">
+                    <h3>Change State:</h3>
+
+                    <div class="state-actions">
+
+                        <form th:action="@{/notifications/disable}" method="post">
+                            <button type="submit"
+                                    class="dashboard-button"
+                                    th:disabled="${!notificationSettings.enabled}">
+                                <span>Disable<br>Notifications</span>
+                                <span class="button-icon">✓</span>
+                            </button>
+                        </form>
+
+                        <form th:action="@{/notifications/enable}" method="post">
+                            <button type="submit"
+                                    class="dashboard-button"
+                                    th:disabled="${notificationSettings.enabled}">
+                                <span>Enable<br>Notifications</span>
+                                <span class="button-icon">✓</span>
+                            </button>
+                        </form>
+
+                    </div>
+                </div>
+
+                <div class="action-section general-actions">
+                    <h3>General Actions:</h3>
+
+                    <div class="general-buttons">
+
+                        <form th:action="@{/notifications/clear-history}" method="post">
+                            <button type="submit" class="secondary-button">
+                                Clear History
+                                <span>▤</span>
+                            </button>
+                        </form>
+
+                        <form th:action="@{/notifications/retry-failed}" method="post">
+                            <button type="submit" class="secondary-button">
+                                Retry Failed
+                                <span>↻</span>
+                            </button>
+                        </form>
+
+                    </div>
+                </div>
+
+                <p class="dashboard-disclaimer">
+                    Any action that you take will affect the notification
+                    mechanism for your account.
+                </p>
+
+            </div>
+        </section>
+
+
+        <section class="dashboard-card history-card">
+
+            <div class="card-content">
+
+                <h2>Notification History</h2>
+                <p class="section-subtitle">Your last 5 notifications from us:</p>
+
+                <div class="table-wrapper">
+
+                    <table class="notification-table">
+
+                        <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Type</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+
+                        <tr th:each="notification : ${notifications}">
+
+                            <td class="subject-cell"
+                                th:text="${notification.subject}">
+                                Money Transfer
+                            </td>
+
+                            <td class="date-cell"
+                                th:text="${#temporals.format(notification.createdOn, 'dd MMM yyyy')}">
+                                12 Jan 2024
+                            </td>
+
+                            <td>
+                                <span class="notification-status"
+                                      th:classappend="${notification.status.name() == 'SUCCEEDED'}
+                                      ? ' status-success' : ' status-failed'"
+                                      th:text="${notification.status}">
+                                    SUCCEEDED
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="type-badge"
+                                      th:text="${notification.type}">
+                                    EMAIL
+                                </span>
+                            </td>
+
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(notifications)}">
+                            <td colspan="4" class="empty-history">
+                                <div class="empty-icon">♡</div>
+                                <strong>No notifications yet!</strong>
+                                <p>Your notification history will appear here.</p>
+                            </td>
+                        </tr>
+
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+</div>
+
+</body>
+</html>
