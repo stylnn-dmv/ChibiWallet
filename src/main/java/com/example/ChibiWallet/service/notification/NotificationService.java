@@ -23,4 +23,8 @@ public class NotificationService {
         return notificationClient.getHistory(userId, apiKey);
     }
 
+    public ResponseEntity<Void> retryFailedNotifications(String userId){
+        return notificationClient.retryFailedNotification(userId, apiKey);
+    }
+
 }

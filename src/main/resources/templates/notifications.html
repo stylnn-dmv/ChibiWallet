@@ -16,72 +16,72 @@
 
             <div class="card-content">
 
-                <h2>Notification Dashboard</h2>
-                <p class="section-subtitle">Manage your notification preferences.</p>
+<!--                <h2>Notification Dashboard</h2>-->
+<!--                <p class="section-subtitle">Manage your notification preferences.</p>-->
 
-                <div class="preferences">
-                    <p class="preference-heading">Current preferences:</p>
+<!--                <div class="preferences">-->
+<!--                    <p class="preference-heading">Current preferences:</p>-->
 
-                    <div class="preference-row">
-                        <span>Notification type:</span>
-                        <strong th:text="${notificationSettings.notificationType}">Email</strong>
-                    </div>
+<!--                    <div class="preference-row">-->
+<!--                        <span>Notification type:</span>-->
+<!--                        <strong th:text="${}">Email</strong>-->
+<!--                    </div>-->
 
-                    <div class="preference-row">
-                        <span>Source:</span>
-                        <strong th:text="${notificationSettings.source}">user@email.com</strong>
-                    </div>
+<!--                    <div class="preference-row">-->
+<!--                        <span>Source:</span>-->
+<!--                        <strong th:text="${notificationSettings.source}">user@email.com</strong>-->
+<!--                    </div>-->
 
-                    <div class="preference-row">
-                        <span>Successful notifications:</span>
-                        <strong th:text="${notificationSettings.successfulCount}">16</strong>
-                    </div>
+<!--                    <div class="preference-row">-->
+<!--                        <span>Successful notifications:</span>-->
+<!--                        <strong th:text="${notificationSettings.successfulCount}">16</strong>-->
+<!--                    </div>-->
 
-                    <div class="preference-row">
-                        <span>Failed notifications:</span>
-                        <strong th:text="${notificationSettings.failedCount}">2</strong>
-                    </div>
+<!--                    <div class="preference-row">-->
+<!--                        <span>Failed notifications:</span>-->
+<!--                        <strong th:text="${notificationSettings.failedCount}">2</strong>-->
+<!--                    </div>-->
 
-                    <div class="notification-state">
-                        <span>Notification state:</span>
+<!--                    <div class="notification-state">-->
+<!--                        <span>Notification state:</span>-->
 
-                        <span th:if="${notificationSettings.enabled}"
-                              class="state-badge state-enabled">
-                            ENABLED
-                        </span>
+<!--                        <span th:if="${notificationSettings.enabled}"-->
+<!--                              class="state-badge state-enabled">-->
+<!--                            ENABLED-->
+<!--                        </span>-->
 
-                        <span th:unless="${notificationSettings.enabled}"
-                              class="state-badge state-disabled">
-                            DISABLED
-                        </span>
-                    </div>
-                </div>
+<!--                        <span th:unless="${notificationSettings.enabled}"-->
+<!--                              class="state-badge state-disabled">-->
+<!--                            DISABLED-->
+<!--                        </span>-->
+<!--                    </div>-->
+<!--                </div>-->
 
-                <div class="action-section">
-                    <h3>Change State:</h3>
+<!--                <div class="action-section">-->
+<!--                    <h3>Change State:</h3>-->
 
-                    <div class="state-actions">
+<!--                    <div class="state-actions">-->
 
-                        <form th:action="@{/notifications/disable}" method="post">
-                            <button type="submit"
-                                    class="dashboard-button"
-                                    th:disabled="${!notificationSettings.enabled}">
-                                <span>Disable<br>Notifications</span>
-                                <span class="button-icon">✓</span>
-                            </button>
-                        </form>
+<!--                        <form th:action="@{/notifications/disable}" method="post">-->
+<!--                            <button type="submit"-->
+<!--                                    class="dashboard-button"-->
+<!--                                    th:disabled="${!notificationSettings.enabled}">-->
+<!--                                <span>Disable<br>Notifications</span>-->
+<!--                                <span class="button-icon">✓</span>-->
+<!--                            </button>-->
+<!--                        </form>-->
 
-                        <form th:action="@{/notifications/enable}" method="post">
-                            <button type="submit"
-                                    class="dashboard-button"
-                                    th:disabled="${notificationSettings.enabled}">
-                                <span>Enable<br>Notifications</span>
-                                <span class="button-icon">✓</span>
-                            </button>
-                        </form>
+<!--                        <form th:action="@{/notifications/enable}" method="post">-->
+<!--                            <button type="submit"-->
+<!--                                    class="dashboard-button"-->
+<!--                                    th:disabled="${notificationSettings.enabled}">-->
+<!--                                <span>Enable<br>Notifications</span>-->
+<!--                                <span class="button-icon">✓</span>-->
+<!--                            </button>-->
+<!--                        </form>-->
 
-                    </div>
-                </div>
+<!--                    </div>-->
+<!--                </div>-->
 
                 <div class="action-section general-actions">
                     <h3>General Actions:</h3>
@@ -95,7 +95,7 @@
                             </button>
                         </form>
 
-                        <form th:action="@{/notifications/retry-failed}" method="post">
+                        <form th:action="@{/notifications}" th:method="PUT">
                             <button type="submit" class="secondary-button">
                                 Retry Failed
                                 <span>↻</span>
@@ -136,23 +136,20 @@
 
                         <tbody>
 
-                        <tr th:each="notification : ${notifications}">
+                        <tr th:each="notification : ${notificationsHistory}">
 
                             <td class="subject-cell"
-                                th:text="${notification.subject}">
-                                Money Transfer
+                                th:text="${notification.getSubject()}">
                             </td>
 
                             <td class="date-cell"
-                                th:text="${#temporals.format(notification.createdOn, 'dd MMM yyyy')}">
-                                12 Jan 2024
+                                th:text="${#temporals.format(notification.getCreatedOn(), 'dd MMM yyyy')}">
                             </td>
-
                             <td>
                                 <span class="notification-status"
-                                      th:classappend="${notification.status.name() == 'SUCCEEDED'}
-                                      ? ' status-success' : ' status-failed'"
-                                      th:text="${notification.status}">
+                                      th:if="${notification.getStatus().name() == 'SUCCEEDED'}
+                                      ? ' state-enabled' : ' state-disabled'">
+
                                     SUCCEEDED
                                 </span>
                             </td>
